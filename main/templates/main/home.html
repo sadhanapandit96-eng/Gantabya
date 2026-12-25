@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DriveSmart |Gantabya Driving School</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f5f7fb;
+            color: #183153;
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 7%;
+            background: white;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 800;
+            color: #1769aa;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #34465e;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: #1769aa;
+        }
+
+        .nav-links .login {
+            background: #1769aa;
+            color: white;
+            padding: 11px 20px;
+            border-radius: 7px;
+        }
+
+        .nav-links .admin {
+            border: 1px solid #1769aa;
+            color: #1769aa;
+            padding: 10px 18px;
+            border-radius: 7px;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 570px;
+            padding: 80px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 45px;
+            background: linear-gradient(120deg, #102b50, #1769aa);
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 570px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.14);
+            padding: 9px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            line-height: 1.2;
+            margin-bottom: 22px;
+        }
+
+        .hero p {
+            color: #dce9f8;
+            font-size: 16px;
+            line-height: 1.9;
+            margin-bottom: 32px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .hero-buttons a {
+            display: inline-block;
+            padding: 14px 25px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .primary {
+            background: white;
+            color: #1769aa;
+        }
+
+        .secondary {
+            border: 1px solid white;
+            color: white;
+        }
+
+        .hero-image {
+            width: 43%;
+            min-height: 300px;
+            border-radius: 18px;
+            background:
+                linear-gradient(rgba(10,30,55,0.15), rgba(10,30,55,0.15)),
+                url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1000&q=85');
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        /* FEATURES */
+
+        .features {
+            padding: 75px 8%;
+            text-align: center;
+        }
+
+        .section-heading {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .section-description {
+            color: #778397;
+            margin-bottom: 40px;
+            line-height: 1.7;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px 22px;
+            border-radius: 12px;
+            box-shadow: 0 5px 22px rgba(20,40,70,0.06);
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 25px rgba(20,40,70,0.1);
+        }
+
+        .feature-icon {
+            font-size: 35px;
+            margin-bottom: 18px;
+        }
+
+        .feature-card h3 {
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: #778397;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* ABOUT */
+
+        .about {
+            padding: 65px 8%;
+            background: #eaf1f8;
+            text-align: center;
+        }
+
+        .about h2 {
+            font-size: 30px;
+            margin-bottom: 18px;
+        }
+
+        .about p {
+            max-width: 750px;
+            margin: auto;
+            color: #586a80;
+            line-height: 1.9;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #102b50;
+            color: #dce9f8;
+            text-align: center;
+            padding: 28px 15px;
+            font-size: 14px;
+        }
+
+        @media(max-width: 900px) {
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero-image {
+                width: 40%;
+            }
+        }
+
+        @media(max-width: 650px) {
+            nav {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero {
+                flex-direction: column;
+                padding: 55px 7%;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero-image {
+                width: 100%;
+                min-height: 230px;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <div class="logo">Gantabya.</div>
+
+    <div class="nav-links">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="#features">Features</a>
+        <a href="{% url 'register' %}">Register</a>
+        <a class="login" href="{% url 'login' %}">Student Login</a>
+        <a class="admin" href="/admin/">Admin Login</a>
+    </div>
+</nav>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="tag">THE GANTABYA PLATFORM</span>
+
+        <h1>Learn to Drive. Book Smarter. Drive Better.</h1>
+
+        <p>
+            Make your driving practice experience easier with
+            organized session booking, digital queue management
+            and useful information about less crowded practice hours.
+        </p>
+
+        <div class="hero-buttons">
+            <a class="primary" href="{% url 'register' %}">
+                Get Started
+            </a>
+
+            <a class="secondary" href="{% url 'login' %}">
+                Student Login
+            </a>
+        </div>
+
+    </div>
+
+    <div class="hero-image"></div>
+
+</section>
+
+
+<!-- FEATURES SECTION -->
+
+<section class="features" id="features">
+
+    <h2 class="section-heading">Everything You Need in One Place</h2>
+
+    <p class="section-description">
+        A simpler and more organized way to manage your driving practice.
+    </p>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">👤</div>
+            <h3>Student Registration</h3>
+            <p>
+                Create your student account and access
+                your personal driving dashboard.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📅</div>
+            <h3>Practice Slot Booking</h3>
+            <p>
+                View available practice sessions and
+                book a suitable time.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">⏳</div>
+            <h3>Queue Management</h3>
+            <p>
+                Check your queue position and
+                monitor your practice status.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Rush Hour Analytics</h3>
+            <p>
+                Explore actual booking patterns and
+                identify less crowded practice hours.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT SECTION -->
+
+<section class="about">
+
+    <h2>About Gantabya</h2>
+
+    <p>
+        Gantabya is a web-based driving school appointment
+        and queue management system designed to simplify
+        student registration, practice slot booking and
+        queue tracking. It also provides booking-based
+        analytics to help students identify less crowded
+        practice sessions.
+    </p>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+    <p>© 2026 DriveSmart. All Rights Reserved.</p>
+    <p>Gantabya Driving School Appointment and Queue Management System</p>
+</footer>
+
+</body>
+</html>

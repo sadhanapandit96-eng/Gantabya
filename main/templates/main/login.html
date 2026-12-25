@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login | DriveSmart</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f2f5fa;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+        }
+
+        .container {
+            display: flex;
+            width: 950px;
+            max-width: 100%;
+            min-height: 570px;
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(20, 40, 70, 0.12);
+        }
+
+        .left {
+            width: 45%;
+            background: linear-gradient(145deg, #102b50, #1769aa);
+            color: white;
+            padding: 55px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 800;
+            margin-bottom: 55px;
+        }
+
+        .left h1 {
+            font-size: 36px;
+            line-height: 1.25;
+            margin-bottom: 20px;
+        }
+
+        .left p {
+            color: #dce9f8;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .right {
+            width: 55%;
+            padding: 65px 55px;
+        }
+
+        .right h2 {
+            color: #183153;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 32px;
+        }
+
+        form p {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #263b54;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #d9e0e9;
+            border-radius: 8px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        input:focus {
+            border-color: #1769aa;
+            box-shadow: 0 0 0 3px rgba(23, 105, 170, 0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background: #1769aa;
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            background: #102b50;
+        }
+
+        .bottom {
+            text-align: center;
+            margin-top: 25px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .bottom a {
+            color: #1769aa;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .errors {
+            color: #c0392b;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .messages {
+            color: #c0392b;
+            margin-bottom: 15px;
+        }
+
+        @media(max-width: 700px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .left, .right {
+                width: 100%;
+            }
+
+            .left {
+                padding: 35px;
+            }
+
+            .left h1 {
+                font-size: 28px;
+            }
+
+            .logo {
+                margin-bottom: 25px;
+            }
+
+            .right {
+                padding: 40px 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="left">
+        <div class="logo">DriveSmart.</div>
+
+        <h1>Welcome Back!</h1>
+
+        <p>
+            Your driving journey continues here.
+            Log in to book practice sessions, manage
+            your appointments and track your queue status.
+        </p>
+    </div>
+
+    <div class="right">
+
+        <h2>Student Login</h2>
+
+        <p class="subtitle">
+            Enter your account details to continue.
+        </p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="messages">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        {% if form.non_field_errors %}
+            <div class="errors">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <p>
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% for error in field.errors %}
+                        <span class="errors">{{ error }}</span>
+                    {% endfor %}
+                </p>
+            {% endfor %}
+
+            <button type="submit" class="login-btn">
+                Sign In
+            </button>
+        </form>
+
+        <div class="bottom">
+            Don't have an account?
+            <a href="{% url 'register' %}">Create Account</a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

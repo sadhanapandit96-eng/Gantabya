@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Practice Slots | DriveSmart</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            color: #263445;
+        }
+
+        header {
+            background: #142d4e;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            background: #2878b9;
+            padding: 10px 16px;
+            border-radius: 6px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .intro {
+            background: linear-gradient(120deg, #142d4e, #2878b9);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .intro h1 {
+            margin-top: 0;
+        }
+
+        .intro p {
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        .messages {
+            background: #e8f5e9;
+            color: #246b35;
+            border-left: 4px solid #2e9d50;
+            padding: 14px 18px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        .slot-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .slot-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            border-top: 4px solid #2878b9;
+        }
+
+        .slot-card h3 {
+            color: #142d4e;
+            margin-top: 0;
+        }
+
+        .slot-card p {
+            line-height: 1.7;
+            margin: 10px 0;
+        }
+
+        .available {
+            color: #238447;
+            font-weight: bold;
+        }
+
+        .book-button {
+            display: inline-block;
+            margin-top: 15px;
+            background: #2878b9;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .book-button:hover {
+            background: #1b5f96;
+        }
+
+        .empty {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            grid-column: 1 / -1;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            color: #2878b9;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #142d4e;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        @media(max-width: 700px) {
+            .slot-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                padding: 18px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>DriveSmart</h2>
+    <a href="{% url 'dashboard' %}">My Dashboard</a>
+</header>
+
+<div class="container">
+
+    <div class="intro">
+        <h1>Available Practice Slots</h1>
+        <p>
+            Welcome, {{ student.user.first_name }}!
+            Choose a suitable practice session and book your driving appointment.
+        </p>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="messages">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <h2>Choose Your Practice Session</h2>
+
+    <div class="slot-grid">
+
+        {% for item in available_slots %}
+
+            <div class="slot-card">
+
+                <h3>Practice Session</h3>
+
+                <p><strong>Date:</strong> {{ item.slot.date }}</p>
+
+                <p><strong>Start Time:</strong>
+                    {{ item.slot.start_time }}
+                </p>
+
+                <p><strong>End Time:</strong>
+                    {{ item.slot.end_time }}
+                </p>
+
+                <p><strong>Total Capacity:</strong>
+                    {{ item.slot.capacity }}
+                </p>
+
+                <p class="available">
+                    Available Seats: {{ item.remaining }}
+                </p>
+
+                <form method="POST"
+                      action="{% url 'book_slot' item.slot.id %}">
+                    {% csrf_token %}
+
+                    <button class="book-button" type="submit">
+                        Book This Slot
+                    </button>
+                </form>
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty">
+                <h3>No Available Practice Slots</h3>
+                <p>Please check again later for new practice sessions.</p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    <a class="back-link" href="{% url 'dashboard' %}">
+        ← Back to Student Dashboard
+    </a>
+
+</div>
+
+<footer>
+    DriveSmart | Gantabya Driving School Appointment & Queue Management
+</footer>
+
+</body>
+</html>

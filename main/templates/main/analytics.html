@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rush Hour Analytics | DriveSmart</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            color: #263445;
+        }
+
+        header {
+            background: #142d4e;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            margin: 0;
+            color: white;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            background: #2878b9;
+            padding: 10px 16px;
+            border-radius: 6px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .intro {
+            background: linear-gradient(120deg, #142d4e, #2878b9);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .intro h1 {
+            margin-top: 0;
+        }
+
+        .intro p {
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 22px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .card h2 {
+            color: #142d4e;
+            font-size: 19px;
+            margin-top: 0;
+        }
+
+        .stat {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2878b9;
+            overflow-wrap: anywhere;
+        }
+
+        .bar-row {
+            margin: 20px 0;
+        }
+
+        .bar {
+            height: 22px;
+            max-width: 100%;
+            background: #2878b9;
+            border-radius: 5px;
+            margin-top: 8px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 550px;
+        }
+
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #e5e9ef;
+            text-align: left;
+        }
+
+        th {
+            background: #eaf1f8;
+            color: #142d4e;
+        }
+
+        tr:hover {
+            background: #f8fafd;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 10px 0 30px;
+            color: #2878b9;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #142d4e;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 35px;
+        }
+
+        @media(max-width: 750px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                padding: 18px 5%;
+            }
+
+            .intro {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>DriveSmart Analytics</h2>
+    <a href="{% url 'dashboard' %}">My Dashboard</a>
+</header>
+
+<div class="container">
+
+    <div class="intro">
+        <h1>Rush Hour Analytics</h1>
+        <p>
+            Analyze driving practice demand, identify busy hours
+            and discover less crowded practice sessions.
+        </p>
+    </div>
+
+    <div class="stats">
+
+        <div class="card">
+            <h2>Total Recorded Bookings</h2>
+            <p class="stat">{{ total_bookings }}</p>
+        </div>
+
+        <div class="card">
+            <h2>Busiest Practice Hour</h2>
+
+            {% if busiest_hour %}
+                <p class="stat">{{ busiest_hour.time }}</p>
+                <p>{{ busiest_hour.total }} bookings recorded.</p>
+            {% else %}
+                <p>No booking data available yet.</p>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h2>Least Busy Recorded Hour</h2>
+
+            {% if least_busy_hour %}
+                <p class="stat">{{ least_busy_hour.time }}</p>
+                <p>{{ least_busy_hour.total }} bookings recorded.</p>
+            {% else %}
+                <p>No booking data available yet.</p>
+            {% endif %}
+        </div>
+
+    </div>
+
+    <div class="card">
+        <h2>Bookings by Practice Hour</h2>
+        <p>Distribution of recorded bookings across practice hours.</p>
+
+        {% for item in chart_data %}
+            <div class="bar-row">
+                <strong>{{ item.time }}</strong>
+                - {{ item.total }} bookings
+
+                <div class="bar"
+                     style="width: {{ item.width }}%;">
+                </div>
+            </div>
+        {% empty %}
+            <p>No booking records available for analytics.</p>
+        {% endfor %}
+    </div>
+
+    <div class="card">
+        <h2>Recommended Less Crowded Slots</h2>
+
+        <p>
+            These future available slots have the fewest current bookings.
+            They can help students choose a less crowded practice time.
+        </p>
+
+        <div class="table-wrapper">
+            <table>
+                <tr>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Booked</th>
+                    <th>Seats Remaining</th>
+                </tr>
+
+                {% for item in recommended_slots %}
+                    <tr>
+                        <td>{{ item.slot.date }}</td>
+                        <td>
+                            {{ item.slot.start_time }} -
+                            {{ item.slot.end_time }}
+                        </td>
+                        <td>{{ item.booked_count }}</td>
+                        <td>{{ item.remaining }}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="4">
+                            No future available slots found.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+
+    <a class="back-link" href="{% url 'dashboard' %}">
+        ← Back to Student Dashboard
+    </a>
+
+</div>
+
+<footer>
+    DriveSmart | Gantabya Driving School Appointment & Queue Management
+</footer>
+
+</body>
+</html>
